@@ -15,6 +15,8 @@ def test_readme_documents_standard_cli_path():
         "dccmcp mcp tools list --url http://127.0.0.1:9765/mcp",
     ):
         assert command in readme
+    assert "\ndccmcp list\n" in readme
+    assert "list --dcc-type" not in readme
 
 
 def test_core_baseline_is_current():

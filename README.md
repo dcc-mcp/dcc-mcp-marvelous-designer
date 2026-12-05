@@ -38,7 +38,7 @@ dccmcp dcc-types
 dccmcp marketplace search --query dcc-mcp-marvelous-designer
 dccmcp marketplace install dcc-mcp-marvelous-designer --reload
 dccmcp load-skill marvelous-project --dcc-type marvelous_designer
-dccmcp list --dcc-type marvelous_designer
+dccmcp list
 dccmcp mcp initialize --url http://127.0.0.1:9765/mcp
 dccmcp mcp tools list --url http://127.0.0.1:9765/mcp
 ```
@@ -78,7 +78,7 @@ It refuses unsupported hosts instead of loading another Qt ABI or calling host
 APIs on workers. If absent, `server.start_server(roots, dispatcher, ...)` requires
 a verified host-thread dispatcher. Do not use an inline dispatcher for GUI calls.
 Stop with `qt_bootstrap.stop()` before unloading. Core owns registration and the
-OS-assigned endpoint. Discover with `dcc-mcp-cli list`, then search/load the
+OS-assigned endpoint. Discover with `dccmcp list`, then search/load the
 `marvelous-project` and `marvelous-garment` skills for that exact instance.
 
 ## Validation
