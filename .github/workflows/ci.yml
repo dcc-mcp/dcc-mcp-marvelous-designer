@@ -8,6 +8,10 @@ jobs:
       matrix:
         os: [ubuntu-latest, windows-latest]
         python: ['3.9', '3.11', '3.12']
+        exclude:
+          - {os: ubuntu-latest, python: '3.9'}
+        include:
+          - {os: ubuntu-24.04, python: '3.9'}
     runs-on: ${{ matrix.os }}
     steps:
       - uses: actions/checkout@v4
@@ -20,7 +24,7 @@ jobs:
           DCC_MCP_DISABLE_DEFAULT_SKILL_PATHS: '1'
       - run: python -m build
   python37-syntax:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5

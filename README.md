@@ -4,6 +4,49 @@ Typed garment operations for Marvelous Designer, using DCC-MCP Core discovery,
 execution and lifecycle. Initial integration targets the documented 2025 Python
 API; **no licensed host or engine acceptance has been completed**.
 
+## Install and enable
+
+The official `dccmcp` CLI is the standard installation and activation path.
+Install it from the [DCC-MCP CLI distribution](https://github.com/dcc-mcp/dcc-mcp-cli).
+Older installations may provide `dcc-mcp-cli` as a compatibility alias; use the
+same arguments with whichever name is available. Review the installer before
+running it, then confirm the executable:
+
+```sh
+curl -fL https://raw.githubusercontent.com/dcc-mcp/dcc-mcp-cli/main/scripts/install-cli.sh -o install-cli.sh
+cat install-cli.sh
+sh ./install-cli.sh
+dccmcp --version
+```
+
+```powershell
+Invoke-WebRequest https://raw.githubusercontent.com/dcc-mcp/dcc-mcp-cli/main/scripts/install-cli.ps1 -OutFile .\install-cli.ps1
+Get-Content -Raw .\install-cli.ps1
+& .\install-cli.ps1
+dccmcp --version
+```
+
+Windows users can also use `winget install --id DccMcp.DccMcpCli --exact`;
+macOS users can use `brew tap dcc-mcp/tap && brew install dccmcp`. See the CLI
+repository for release assets and platform details.
+
+Install and enable this adapter through the official CLI, then discover the
+exact host instance and load a bundled skill before invoking typed tools:
+
+```sh
+dccmcp dcc-types
+dccmcp marketplace search --query dcc-mcp-marvelous-designer
+dccmcp marketplace install dcc-mcp-marvelous-designer --reload
+dccmcp load-skill marvelous-project --dcc-type marvelous_designer
+dccmcp list
+dccmcp mcp initialize --url http://127.0.0.1:9765/mcp
+dccmcp mcp tools list --url http://127.0.0.1:9765/mcp
+```
+
+The endpoint in that command is an example; use the endpoint reported by
+`dccmcp list` for the exact host instance. The adapter itself still requires a
+licensed host and a verified host-thread bootstrap, as described below.
+
 ## Supported API contracts
 
 - Read API availability and paginated pattern information.
@@ -35,7 +78,7 @@ It refuses unsupported hosts instead of loading another Qt ABI or calling host
 APIs on workers. If absent, `server.start_server(roots, dispatcher, ...)` requires
 a verified host-thread dispatcher. Do not use an inline dispatcher for GUI calls.
 Stop with `qt_bootstrap.stop()` before unloading. Core owns registration and the
-OS-assigned endpoint. Discover with `dcc-mcp-cli list`, then search/load the
+OS-assigned endpoint. Discover with `dccmcp list`, then search/load the
 `marvelous-project` and `marvelous-garment` skills for that exact instance.
 
 ## Validation
