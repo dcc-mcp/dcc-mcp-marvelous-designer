@@ -30,15 +30,24 @@ Windows users can also use `winget install --id DccMcp.DccMcpCli --exact`;
 macOS users can use `brew tap dcc-mcp/tap && brew install dccmcp`. See the CLI
 repository for release assets and platform details.
 
-Install and enable this adapter through the official CLI, then discover the
-exact host instance and load a bundled skill before invoking typed tools:
+This adapter has no official marketplace entry, PyPI release or catalog entry
+yet, so the CLI cannot install it from a catalog. Install it from a source
+checkout into the host Python environment, using the interpreter that hosts the
+licensed Marvelous Designer integration:
 
 ```sh
-dccmcp dcc-types
-dccmcp marketplace search --query dcc-mcp-marvelous-designer
-dccmcp marketplace install dcc-mcp-marvelous-designer --reload
-dccmcp load-skill marvelous-project --dcc-type marvelous_designer
+# From the repository root:
+python -m pip install .
+```
+
+That registers the `marvelous_designer` adapter entry point. The `dccmcp` CLI
+discovers and controls running adapters; it does not install this unpublished
+package. Enable the host bootstrap below so the sidecar self-registers, then
+discover the exact host instance, load a bundled skill and invoke typed tools:
+
+```sh
 dccmcp list
+dccmcp load-skill marvelous-project --dcc-type marvelous_designer
 dccmcp mcp initialize --url http://127.0.0.1:9765/mcp
 dccmcp mcp tools list --url http://127.0.0.1:9765/mcp
 ```

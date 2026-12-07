@@ -10,12 +10,16 @@ def test_readme_documents_standard_cli_path():
     assert "## Install and enable" in readme
     for command in (
         "dccmcp --version",
-        "dccmcp marketplace install dcc-mcp-marvelous-designer --reload",
+        "python -m pip install .",
         "dccmcp load-skill marvelous-project --dcc-type marvelous_designer",
         "dccmcp mcp tools list --url http://127.0.0.1:9765/mcp",
     ):
         assert command in readme
     assert "\ndccmcp list\n" in readme
+    # This unpublished adapter has no marketplace/catalog entry: these commands
+    # fail with "marketplace entry ... was not found" in a clean environment.
+    assert "marketplace install dcc-mcp-marvelous-designer" not in readme
+    assert "marketplace search --query dcc-mcp-marvelous-designer" not in readme
     assert "list --dcc-type" not in readme
 
 
