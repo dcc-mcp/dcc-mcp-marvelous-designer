@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.1.2](https://github.com/dcc-mcp/dcc-mcp-marvelous-designer/compare/v0.1.1...v0.1.2) (2026-12-09)
+
+
+### Bug Fixes
+
+* require dcc-mcp-core 0.22.2 for the shared registry ([#6](https://github.com/dcc-mcp/dcc-mcp-marvelous-designer/issues/6)) ([0e40a7b](https://github.com/dcc-mcp/dcc-mcp-marvelous-designer/commit/0e40a7b3203579127b4f9e07fb90bf802b23c8aa))
+
 ## [0.1.1](https://github.com/dcc-mcp/dcc-mcp-marvelous-designer/compare/v0.1.0...v0.1.1) (2026-09-26)
 
 
