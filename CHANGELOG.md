@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.1.3](https://github.com/dcc-mcp/dcc-mcp-marvelous-designer/compare/v0.1.2...v0.1.3) (2026-12-19)
+
+
+### Documentation
+
+* standardize CLI setup and raise Core floor ([#5](https://github.com/dcc-mcp/dcc-mcp-marvelous-designer/issues/5)) ([ba54c5b](https://github.com/dcc-mcp/dcc-mcp-marvelous-designer/commit/ba54c5b14eda1a862ad619614112cbab501ab45c))
+
 ## [0.1.2](https://github.com/dcc-mcp/dcc-mcp-marvelous-designer/compare/v0.1.1...v0.1.2) (2026-12-09)
 
 
