@@ -13,6 +13,14 @@
           "type": "toml",
           "path": "pyproject.toml",
           "jsonpath": "$.project.version"
+        },
+        {
+          "type": "generic",
+          "path": "src/dcc_mcp_marvelous_designer/skills/marvelous-garment/SKILL.md"
+        },
+        {
+          "type": "generic",
+          "path": "src/dcc_mcp_marvelous_designer/skills/marvelous-project/SKILL.md"
         }
       ]
     }
